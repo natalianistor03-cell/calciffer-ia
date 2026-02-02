@@ -1,0 +1,760 @@
+/* Contenedor general del widget */
+.chatbot-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 340px;
+    height: 480px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Inter", sans-serif;
+    z-index: 9999;
+}
+
+/* Cabecera */
+.chatbot-header {
+    background: #f5f5f5;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Área de mensajes */
+.chatbot-mensajes {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Mensajes */
+.chatbot-mensaje {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Usuario */
+.chatbot-mensaje.usuario {
+    background: #e8f0fe;
+    color: #1a1a1a;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Bot */
+.chatbot-mensaje.bot {
+    background: #f2f2f2;
+    color: #222;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+/* Indicador "Pensando..." */
+.chatbot-mensaje.loading {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Footer */
+.chatbot-footer {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #e5e5e5;
+    background: #fafafa;
+}
+
+/* Input */
+.chatbot-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: border 0.2s;
+}
+
+.chatbot-input:focus {
+    border-color: #999;
+}
+
+/* Botón enviar */
+.chatbot-enviar {
+    margin-left: 8px;
+    padding: 10px 14px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chatbot-enviar:hover {
+    background: #000;
+}
+
+.chatbot-enviar:disabled {
+    background: #888;
+    cursor: not-allowed;
+}
+
+/* Botón flotante (launcher) */
+.chatbot-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    background: #333;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: background 0.2s, transform 0.2s;
+    z-index: 9999;
+}
+
+.chatbot-launcher:hover {
+    background: #000;
+    transform: scale(1.05);
+}
+
+
+/* Ajuste del contenedor del launcher */
+.chatbot-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none !important;
+    border-radius: 50%;
+    padding: 0;
+}
+
+/* From Uiverse.io by andrew-manzyk */
+.loader {
+  --color-one: #ffbf48;
+  --color-two: #be4a1d;
+  --color-three: #ffbf4780;
+  --color-four: #bf4a1d80;
+  --color-five: #ffbf4740;
+  --time-animation: 2s;
+  --size: 0.55; /* tamaño reducido para usar como botón */
+  position: relative;
+  border-radius: 50%;
+  transform: scale(var(--size));
+  box-shadow:
+    0 0 25px 0 var(--color-three),
+    0 20px 50px 0 var(--color-four);
+  animation: colorize calc(var(--time-animation) * 3) ease-in-out infinite;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border-top: solid 1px var(--color-one);
+  border-bottom: solid 1px var(--color-two);
+  background: linear-gradient(180deg, var(--color-five), var(--color-four));
+  box-shadow:
+    inset 0 10px 10px 0 var(--color-three),
+    inset 0 -10px 10px 0 var(--color-four);
+}
+
+.loader .box {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(
+    180deg,
+    var(--color-one) 30%,
+    var(--color-two) 70%
+  );
+  mask: url(#clipping);
+  -webkit-mask: url(#clipping);
+}
+
+.loader svg {
+  position: absolute;
+}
+
+.loader svg #clipping {
+  filter: contrast(15);
+  animation: roundness calc(var(--time-animation) / 2) linear infinite;
+}
+
+.loader svg #clipping polygon {
+  filter: blur(7px);
+}
+
+.loader svg #clipping polygon:nth-child(1) {
+  transform-origin: 75% 25%;
+  transform: rotate(90deg);
+}
+
+.loader svg #clipping polygon:nth-child(2) {
+  transform-origin: 50% 50%;
+  animation: rotation var(--time-animation) linear infinite reverse;
+}
+
+.loader svg #clipping polygon:nth-child(3) {
+  transform-origin: 50% 60%;
+  animation: rotation var(--time-animation) linear infinite;
+  animation-delay: calc(var(--time-animation) / -3);
+}
+
+.loader svg #clipping polygon:nth-child(4) {
+  transform-origin: 40% 40%;
+  animation: rotation var(--time-animation) linear infinite reverse;
+}
+
+.loader svg #clipping polygon:nth-child(5) {
+  transform-origin: 40% 40%;
+  animation: rotation var(--time-animation) linear infinite reverse;
+  animation-delay: calc(var(--time-animation) / -2);
+}
+
+.loader svg #clipping polygon:nth-child(6) {
+  transform-origin: 60% 40%;
+  animation: rotation var(--time-animation) linear infinite;
+}
+
+.loader svg #clipping polygon:nth-child(7) {
+  transform-origin: 60% 40%;
+  animation: rotation var(--time-animation) linear infinite;
+  animation-delay: calc(var(--time-animation) / -1.5);
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes roundness {
+  0% { filter: contrast(15); }
+  20% { filter: contrast(3); }
+  40% { filter: contrast(3); }
+  60% { filter: contrast(15); }
+  100% { filter: contrast(15); }
+}
+
+@keyframes colorize {
+  0% { filter: hue-rotate(0deg); }
+  20% { filter: hue-rotate(-30deg); }
+  40% { filter: hue-rotate(-60deg); }
+  60% { filter: hue-rotate(-90deg); }
+  80% { filter: hue-rotate(-45deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+/* ------------------------------ */
+/* 🔥 FIRE MODE — LIGHT THEME     */
+/* ------------------------------ */
+
+.chatbot-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none !important;
+    border-radius: 50%;
+    padding: 0;
+}
+
+/* Loader FIRE MODE */
+.loader {
+  --color-one: #ff6a00;      /* naranja fuego */
+  --color-two: #c81d00;      /* rojo volcánico */
+  --color-three: #ff6a0080;  /* glow naranja */
+  --color-four: #c81d0080;   /* glow rojo */
+  --color-five: #ff6a0040;   /* brillo suave */
+  --time-animation: 2s;
+  --size: 0.55;
+  position: relative;
+  border-radius: 50%;
+  transform: scale(var(--size));
+  box-shadow:
+    0 0 25px 0 var(--color-three),
+    0 20px 50px 0 var(--color-four);
+  animation: colorize calc(var(--time-animation) * 3) ease-in-out infinite;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border-top: solid 1px var(--color-one);
+  border-bottom: solid 1px var(--color-two);
+  background: linear-gradient(180deg, var(--color-five), var(--color-four));
+  box-shadow:
+    inset 0 10px 10px 0 var(--color-three),
+    inset 0 -10px 10px 0 var(--color-four);
+}
+
+.loader .box {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(
+    180deg,
+    var(--color-one) 30%,
+    var(--color-two) 70%
+  );
+  mask: url(#clipping);
+  -webkit-mask: url(#clipping);
+}
+
+/* ------------------------------ */
+/* 🌑 FIRE MODE — DARK THEME      */
+/* ------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+  .loader {
+    --color-one: #ff3c00;      /* rojo lava */
+    --color-two: #7a0000;      /* magma oscuro */
+    --color-three: #ff3c0080;  /* glow rojo */
+    --color-four: #7a000080;   /* glow magma */
+    --color-five: #ff3c0040;   /* brillo suave */
+  }
+
+  .chatbot-widget {
+    background: #1a1a1a;
+    border: 1px solid #333;
+  }
+
+  .chatbot-header {
+    background: #222;
+    color: #ffb199;
+    border-bottom: 1px solid #333;
+  }
+
+  .chatbot-mensaje.usuario {
+    background: #2a2a2a;
+    color: #ffb199;
+  }
+
+  .chatbot-mensaje.bot {
+    background: #333;
+    color: #ffe2d4;
+  }
+
+  .chatbot-footer {
+    background: #222;
+    border-top: 1px solid #333;
+  }
+
+  .chatbot-input {
+    background: #111;
+    color: #ffb199;
+    border: 1px solid #444;
+  }
+
+  .chatbot-enviar {
+    background: #ff3c00;
+    color: white;
+  }
+
+  .chatbot-enviar:hover {
+    background: #ff5a22;
+  }
+}
+
+/* ------------------------------ */
+/* 🔥 FIRE MODE — LIGHT THEME     */
+/* ------------------------------ */
+
+/* Launcher (botón flotante) */
+.chatbot-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none !important;
+    border-radius: 50%;
+    padding: 0;
+}
+
+/* Loader FIRE MODE */
+.loader {
+  --color-one: #ff6a00;      /* naranja fuego */
+  --color-two: #c81d00;      /* rojo volcánico */
+  --color-three: #ff6a0080;  /* glow naranja */
+  --color-four: #c81d0080;   /* glow rojo */
+  --color-five: #ff6a0040;   /* brillo suave */
+  --time-animation: 2s;
+  --size: 0.55;
+  position: relative;
+  border-radius: 50%;
+  transform: scale(var(--size));
+  box-shadow:
+    0 0 25px 0 var(--color-three),
+    0 20px 50px 0 var(--color-four);
+  animation: colorize calc(var(--time-animation) * 3) ease-in-out infinite;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border-top: solid 1px var(--color-one);
+  border-bottom: solid 1px var(--color-two);
+  background: linear-gradient(180deg, var(--color-five), var(--color-four));
+  box-shadow:
+    inset 0 10px 10px 0 var(--color-three),
+    inset 0 -10px 10px 0 var(--color-four);
+}
+
+.loader .box {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(
+    180deg,
+    var(--color-one) 30%,
+    var(--color-two) 70%
+  );
+  mask: url(#clipping);
+  -webkit-mask: url(#clipping);
+}
+
+/* ------------------------------ */
+/* 🔥 FIRE MODE — CHAT COMPLETO   */
+/* ------------------------------ */
+
+.chatbot-widget {
+    position: fixed;
+    bottom: 125px;
+    right: 25px;
+    width: 340px;
+    height: 480px;
+    background: #fff4e6; /* tono cálido */
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(255, 100, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Inter", sans-serif;
+    border: 2px solid #ff6a00;
+}
+
+.chatbot-header {
+    background: linear-gradient(90deg, #ff6a00, #c81d00);
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.chatbot-mensajes {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Mensajes usuario */
+.chatbot-mensaje.usuario {
+    background: #ffe1c2;
+    color: #7a2a00;
+    align-self: flex-end;
+    border-radius: 10px;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 120, 0, 0.4);
+}
+
+/* Mensajes bot */
+.chatbot-mensaje.bot {
+    background: #fff0e0;
+    color: #5a1a00;
+    align-self: flex-start;
+    border-radius: 10px;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 120, 0, 0.3);
+}
+
+/* Indicador pensando */
+.chatbot-mensaje.loading {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Footer */
+.chatbot-footer {
+    display: flex;
+    padding: 10px;
+    background: #fff4e6;
+    border-top: 2px solid #ff6a00;
+}
+
+/* Input */
+.chatbot-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ff9a4d;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+    color: #7a2a00;
+}
+
+.chatbot-input:focus {
+    border-color: #ff6a00;
+}
+
+/* Botón enviar */
+.chatbot-enviar {
+    margin-left: 8px;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #ff6a00, #c81d00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 10px rgba(255, 100, 0, 0.4);
+}
+
+.chatbot-enviar:hover {
+    background: linear-gradient(180deg, #ff7a22, #e62a00);
+}
+
+.chatbot-enviar:disabled {
+    background: #ffb38a;
+    cursor: not-allowed;
+}
+
+/* ------------------------------ */
+/* 🌑 FIRE MODE — DARK THEME      */
+/* ------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+
+  .chatbot-widget {
+      background: #1a0f0a;
+      border: 2px solid #ff3c00;
+      box-shadow: 0 0 25px rgba(255, 60, 0, 0.5);
+  }
+
+  .chatbot-header {
+      background: linear-gradient(90deg, #ff3c00, #7a0000);
+      color: #ffe2d4;
+  }
+
+  .chatbot-mensaje.usuario {
+      background: #331a12;
+      color: #ffb199;
+      box-shadow: 0 0 10px rgba(255, 80, 0, 0.4);
+  }
+
+  .chatbot-mensaje.bot {
+      background: #2a120c;
+      color: #ffd7c2;
+      box-shadow: 0 0 10px rgba(255, 60, 0, 0.3);
+  }
+
+  .chatbot-footer {
+      background: #1a0f0a;
+      border-top: 2px solid #ff3c00;
+  }
+
+  .chatbot-input {
+      background: #0f0705;
+      color: #ffb199;
+      border: 1px solid #7a2a00;
+  }
+
+  .chatbot-enviar {
+      background: linear-gradient(180deg, #ff3c00, #7a0000);
+      color: white;
+  }
+
+  .chatbot-enviar:hover {
+      background: linear-gradient(180deg, #ff5a22, #a00000);
+  }
+}
+
+#fireParticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Scrollbar FIRE MODE para el área de mensajes */
+.chatbot-mensajes::-webkit-scrollbar {
+    width: 10px;
+}
+
+.chatbot-mensajes::-webkit-scrollbar-track {
+    background: rgba(50, 20, 0, 0.4);
+    border-radius: 10px;
+}
+
+.chatbot-mensajes::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff6a00, #c81d00);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 80, 0, 0.6);
+}
+
+.chatbot-mensajes::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff7a22, #e62a00);
+    box-shadow: 0 0 14px rgba(255, 100, 0, 0.8);
+}
+
+/* Firefox */
+.chatbot-mensajes {
+    scrollbar-width: thin;
+    scrollbar-color: #ff6a00 rgba(50, 20, 0, 0.4);
+}
+
+/* ------------------------------ */
+/* 🌑 DARK MODE — Scroll FIRE     */
+/* ------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+    .chatbot-mensajes::-webkit-scrollbar-track {
+        background: rgba(20, 5, 0, 0.5);
+    }
+
+    .chatbot-mensajes::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ff3c00, #7a0000);
+        box-shadow: 0 0 10px rgba(255, 40, 0, 0.7);
+    }
+
+    .chatbot-mensajes::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #ff5a22, #a00000);
+        box-shadow: 0 0 14px rgba(255, 60, 0, 0.9);
+    }
+
+    .chatbot-mensajes {
+        scrollbar-color: #ff3c00 rgba(20, 5, 0, 0.5);
+    }
+}
+
+/* Botón de cerrar estilo fuego */
+.chatbot-close {
+    float: right;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: -2px;
+    color: #ffe2d4;
+    transition: 0.3s ease;
+    text-shadow: 0 0 6px rgba(255, 80, 0, 0.8);
+}
+
+/* Efecto derretido */
+.chatbot-close:hover {
+    color: #ff3c00;
+    transform: rotate(20deg) scale(1.2);
+    text-shadow: 
+        0 0 10px rgba(255, 60, 0, 1),
+        0 0 20px rgba(255, 100, 0, 0.8),
+        0 4px 6px rgba(255, 60, 0, 0.6);
+}
+
+/* Handler para redimensionar */
+.chatbot-resizer {
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: nw-resize;
+    background: linear-gradient(315deg, transparent 0%, transparent 40%, #ff6a00 40%, #c81d00 100%);
+    border-top-left-radius: 10px;
+    opacity: 0.8;
+}
+
+.chatbot-resizer:hover {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(255, 80, 0, 0.7);
+}
+
+/* CHISPA */
+#spark-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #ffb300, #ff3c00, #c80000);
+    border-radius: 50%;
+    opacity: 1;
+    transform: scale(1);
+    animation: spark-burst 0.6s ease-out forwards;
+}
+
+@keyframes spark-burst {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    70% {
+        opacity: 0.8;
+        transform: scale(2.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
